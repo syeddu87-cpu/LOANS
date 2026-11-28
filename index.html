@@ -6,7 +6,6 @@
 <title>AVN CRM</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap">
-<!-- Firebase (compat build: works from a single HTML file) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -39,6 +38,7 @@ h1,h2,h3{font-family:var(--font-display);margin:0;text-wrap:balance}
 .btn.primary:hover{filter:brightness(1.07)}
 .btn.danger{color:var(--bad);border-color:var(--bad)}
 .btn.ghost{border-color:transparent;background:transparent}
+.btn.sm{padding:6px 10px;font-size:13px}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);font-weight:500;min-width:0}
 .in{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:9px 10px;font-size:14px;color:var(--fg);min-width:0}
@@ -47,14 +47,17 @@ textarea.in{resize:vertical;min-height:70px}
 #lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding-block:40px}
 .lockcard{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px 24px;display:flex;flex-direction:column;gap:16px}
 .brand{display:flex;align-items:center;gap:10px}
-.mark{width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:15px;letter-spacing:.02em}
+.mark{width:38px;height:38px;border-radius:10px;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;font-family:var(--font-display);font-weight:800;font-size:15px;letter-spacing:.02em;flex:none}
 .brand h1{font-size:20px}
-.brand p{margin:0;color:var(--muted);font-size:12px}
+.brand p{margin:0;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pin{font-size:22px;letter-spacing:.5em;text-align:center;font-variant-numeric:tabular-nums}
 .err{color:var(--bad);font-size:13px;min-height:1.2em;margin:0}
 .notice{background:var(--info-soft);color:var(--info);border-radius:8px;padding:10px 12px;font-size:13px}
+.linkbtn{background:none;border:0;color:var(--accent);cursor:pointer;padding:0;font-size:13px;text-decoration:underline;align-self:center}
 .gbtn{width:100%;padding:11px 14px}
+.stack{display:flex;flex-direction:column;gap:12px}
 header.top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
-.toprow{display:flex;align-items:center;gap:12px;padding-block:10px}
+.toprow{display:flex;align-items:center;gap:8px;padding-block:10px}
 .toprow .brand{flex:1;min-width:0}
 .tabs{display:flex;gap:4px;overflow-x:auto}
 .tab{border:0;background:none;padding:10px 14px;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;white-space:nowrap}
@@ -80,7 +83,7 @@ main{padding-block:20px 100px;display:flex;flex-direction:column;gap:20px}
 .p-new{background:var(--info-soft);color:var(--info)}
 .p-docs,.p-pending,.p-invoiced,.p-partial{background:var(--warn-soft);color:var(--warn)}
 .p-login,.p-process{background:var(--info-soft);color:var(--info)}
-.p-sanction,.p-disbursed,.p-received{background:var(--accent-soft);color:var(--accent)}
+.p-sanction,.p-disbursed,.p-received,.p-owner{background:var(--accent-soft);color:var(--accent)}
 .p-rejected{background:var(--bad-soft);color:var(--bad)}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .toolbar .in{flex:1 1 220px;width:auto}
@@ -95,6 +98,12 @@ main{padding-block:20px 100px;display:flex;flex-direction:column;gap:20px}
 .row .sub{font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row .amt{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 @media (max-width:640px){.row{grid-template-columns:minmax(0,1fr) auto}.row .c2{display:none}.row .amt{grid-column:2;grid-row:1}.row .st{grid-column:2;grid-row:2;justify-self:end}}
+.member{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.member:first-child{border-top:0}
+.member .who{flex:1 1 180px;min-width:0}
+.member .who b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member .who span{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.member .acts{display:flex;gap:6px;flex-wrap:wrap}
 .tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
 table{border-collapse:collapse;width:100%;min-width:760px;font-size:13px}
 th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
@@ -119,8 +128,9 @@ legend{font-family:var(--font-display);font-weight:700;font-size:13px;padding:0 
 .calc div{display:flex;flex-direction:column;font-size:11px;color:var(--muted)}
 .calc b{font-size:15px;color:var(--fg);font-variant-numeric:tabular-nums}
 .hist{grid-column:1/-1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.meta{font-size:12px;color:var(--muted)}
 .confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--bad-soft);color:var(--bad);border-radius:8px;padding:10px 12px;font-size:13px;width:100%}
-#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:30;font-size:13px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:30;font-size:13px;max-width:calc(100% - 32px)}
 @media (prefers-reduced-motion:no-preference){.sheet{animation:slide .18s ease-out}@keyframes slide{from{transform:translateX(30px);opacity:.6}}}
 </style>
 </head>
@@ -137,14 +147,15 @@ legend{font-family:var(--font-display);font-weight:700;font-size:13px;padding:0 
   <header class="top">
     <div class="wrap">
       <div class="toprow">
-        <div class="brand"><div class="mark">AVN</div><div><h1>AVN CRM</h1><p id="hello">Home loans · LAP · BT · Top-up</p></div></div>
-        <button class="btn" id="exportBtn" type="button">Export CSV</button>
-        <button class="btn" id="lockBtn" type="button">Sign out</button>
+        <div class="brand"><div class="mark">AVN</div><div style="min-width:0"><h1>AVN CRM</h1><p id="hello">Home loans · LAP · BT · Top-up</p></div></div>
+        <button class="btn" id="exportBtn" type="button" hidden>Export CSV</button>
+        <button class="btn" id="lockBtn" type="button">Lock</button>
       </div>
       <nav class="tabs" role="tablist">
         <button class="tab" role="tab" data-tab="dash" aria-selected="true" type="button">Dashboard</button>
         <button class="tab" role="tab" data-tab="leads" aria-selected="false" type="button">Leads</button>
         <button class="tab" role="tab" data-tab="payouts" aria-selected="false" type="button">Bank payouts</button>
+        <button class="tab" role="tab" data-tab="team" aria-selected="false" type="button" id="teamTab" hidden>Team</button>
         <button class="tab" role="tab" data-tab="settings" aria-selected="false" type="button">Account</button>
       </nav>
     </div>
@@ -156,11 +167,7 @@ legend{font-family:var(--font-display);font-weight:700;font-size:13px;padding:0 
 <div id="toast" hidden></div>
 
 <script>
-/* ================================================================
-   STEP 1: Paste your Firebase web config here.
-   Firebase console → Project settings (gear icon) → General →
-   "Your apps" → Web app → SDK setup and configuration → Config.
-   ================================================================ */
+/* Firebase config for the LOANS project */
 const firebaseConfig = {
   apiKey: "AIzaSyAR7iRjqITGrPRPIh6ymQRdDEAiSWbShWM",
   authDomain: "loans-f6acb.firebaseapp.com",
@@ -170,8 +177,8 @@ const firebaseConfig = {
   appId: "1:878551373001:web:0fbb67910d33ab5efaa918",
   measurementId: "G-KF8YRWGMM1"
 };
-/* Only this Gmail account can open the app. */
-const ALLOWED_EMAIL = "syeddu87@gmail.com";
+/* The owner (admin). Only the owner can add/remove team members, delete leads and export. */
+const OWNER_EMAIL = "syeddu87@gmail.com";
 
 (function(){
 "use strict";
@@ -184,9 +191,12 @@ const PL=Object.fromEntries(PAYOUT);
 const SOURCES=["Walk-in","Referral","Builder","Connector / sub-DSA","Online","Existing customer","Other"];
 const AUTOLOCK_MS=15*60*1000;
 
-let auth=null,fs=null,currentUser=null,leadsCol=null,unsub=null,pendingMsg="";
-const leads=new Map();
+let auth=null,fs=null,me=null,myEmail="",myName="",role=null,pinDoc=null;
+let leadsCol=null,unsub=null,teamUnsub=null,pendingMsg="";
+const leads=new Map(),team=new Map();
 let tab="dash",filter="all",payFilter="all",query="",unlocked=false,lastAct=Date.now(),loadState="idle";
+let fails=0,lockUntil=0,migrated=false;
+const isOwner=()=>role==="owner";
 
 /* ---------- helpers ---------- */
 const $=s=>document.querySelector(s);
@@ -197,81 +207,171 @@ const money=v=>inr.format(Math.round(n(v)));
 function short(v){v=n(v);if(v>=1e7)return"₹"+(v/1e7).toFixed(2).replace(/\.?0+$/,"")+" Cr";if(v>=1e5)return"₹"+(v/1e5).toFixed(2).replace(/\.?0+$/,"")+" L";return money(v)}
 const today=()=>{const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10)};
 function fmtDate(s){if(!s)return"";const d=new Date(s+"T00:00:00");return isNaN(d)?s:d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
-function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2600)}
+function fmtTs(t){if(!t)return"";return new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2800)}
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function rnd(){const a=new Uint8Array(12);crypto.getRandomValues(a);return[...a].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function calc(L){const gross=n(L.disbursed)*n(L.payoutPct)/100;const tds=gross*n(L.tdsPct)/100;const net=gross-tds;const rec=L.payoutStatus==="received"?(n(L.payoutReceived)||net):n(L.payoutReceived);const pend=L.status==="disbursed"&&L.payoutStatus!=="received"?Math.max(0,net-rec):0;return{gross,tds,net,rec,pend}}
 function pill(k,label){return h("span",{class:"pill p-"+k},label)}
-function lockMsg(text){$("#lockbody").replaceChildren(h("p",{class:"err"},text))}
+function lockShow(...kids){$("#app").hidden=true;$("#lock").hidden=false;$("#sheetwrap").hidden=true;$("#lockbody").replaceChildren(...kids)}
 function friendly(e){
   const c=(e&&e.code)||"";
   if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return"Sign-in was cancelled.";
-  if(c==="auth/unauthorized-domain")return"This web address isn't allowed yet. In Firebase console → Authentication → Settings → Authorized domains, add "+location.hostname+".";
+  if(c==="auth/unauthorized-domain")return"This web address isn't allowed yet. In Firebase → Authentication → Settings → Authorized domains, add "+location.hostname+".";
   if(c==="auth/network-request-failed")return"No internet connection. Check your network and try again.";
-  if(c==="auth/operation-not-allowed")return"Google sign-in is not switched on. In Firebase console → Authentication → Sign-in method, enable Google.";
+  if(c==="auth/operation-not-allowed")return"Google sign-in is not switched on in Firebase → Authentication → Sign-in method.";
   return"Sign-in failed"+(c?" ("+c+")":"")+". Try again.";
 }
+function stopListeners(){if(unsub){unsub();unsub=null}if(teamUnsub){teamUnsub();teamUnsub=null}leads.clear();team.clear()}
+const pinField=(id,ac,label)=>h("input",{class:"in pin",id,type:"password",inputmode:"numeric",maxlength:"6",autocomplete:ac,placeholder:"••••","aria-label":label||"PIN"});
 
 /* ---------- boot ---------- */
 function boot(){
-  if(!window.firebase){lockMsg("Couldn't load Firebase. Check your internet connection and reload the page.");return}
-  if(/PASTE_/.test(JSON.stringify(firebaseConfig))){lockMsg("Setup needed: paste your Firebase config at the top of the <script> section in index.html.");return}
+  if(!window.firebase){lockShow(h("p",{class:"err"},"Couldn't load Firebase. Check your internet connection and reload."));return}
   firebase.initializeApp(firebaseConfig);
   auth=firebase.auth();fs=firebase.firestore();
-  fs.enablePersistence({synchronizeTabs:true}).catch(()=>{}); // offline cache, optional
+  fs.enablePersistence({synchronizeTabs:true}).catch(()=>{});
   auth.getRedirectResult().catch(e=>{pendingMsg=friendly(e)});
-  auth.onAuthStateChanged(async user=>{
-    if(!user){currentUser=null;renderSignIn();return}
-    const em=(user.email||"").toLowerCase();
-    if(em!==ALLOWED_EMAIL.toLowerCase()){
-      pendingMsg="This app only allows "+ALLOWED_EMAIL+". You tried "+em+".";
-      await auth.signOut();return;
-    }
-    currentUser=user;
-    leadsCol=fs.collection("users").doc(user.uid).collection("leads");
-    unlock();
-  });
+  auth.onAuthStateChanged(handleUser);
 }
 
-/* ---------- sign-in screen ---------- */
+async function handleUser(user){
+  unlocked=false;stopListeners();
+  if(!user){me=null;role=null;pinDoc=null;migrated=false;renderSignIn();return}
+  me=user;myEmail=(user.email||"").toLowerCase();
+  lockShow(h("p",{class:"hint"},"Checking your access…"));
+  try{
+    if(myEmail===OWNER_EMAIL.toLowerCase()){role="owner";myName=user.displayName||"Owner"}
+    else{
+      const t=await fs.collection("team").doc(myEmail).get();
+      if(!t.exists){pendingMsg=myEmail+" is not added to AVN CRM yet. Ask the owner to add your Gmail in the Team tab.";await auth.signOut();return}
+      role="staff";myName=t.data().name||user.displayName||myEmail;
+    }
+    const p=await fs.collection("pins").doc(myEmail).get();
+    pinDoc=p.exists?p.data():null;
+  }catch(e){
+    if(e&&e.code==="permission-denied"){pendingMsg="Access blocked. Check that the new Firestore rules are published.";await auth.signOut();return}
+    lockShow(h("p",{class:"err"},"Can't reach your data right now. Check your internet and reload."));return;
+  }
+  leadsCol=fs.collection("leads");
+  renderPin();
+}
+
+/* ---------- Google sign-in ---------- */
 function renderSignIn(){
-  unlocked=false;$("#app").hidden=true;$("#lock").hidden=false;$("#sheetwrap").hidden=true;
-  if(unsub){unsub();unsub=null}
-  leads.clear();
   const err=h("p",{class:"err"},pendingMsg);pendingMsg="";
-  const fileNote=location.protocol==="file:"?h("div",{class:"notice"},"Google sign-in doesn't work when index.html is opened straight from your phone or computer files. Open the app from its Firebase Hosting link (ends in .web.app) instead."):null;
+  const fileNote=location.protocol==="file:"?h("div",{class:"notice"},"Google sign-in doesn't work when the file is opened from your phone's storage. Open your app link instead."):null;
   const go=h("button",{class:"btn primary gbtn",type:"button"},"Sign in with Google");
   go.addEventListener("click",async()=>{
     err.textContent="";go.disabled=true;
     const p=new firebase.auth.GoogleAuthProvider();
-    p.setCustomParameters({login_hint:ALLOWED_EMAIL,prompt:"select_account"});
+    p.setCustomParameters({prompt:"select_account"});
     try{await auth.signInWithPopup(p)}
     catch(e){
-      if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")){
-        try{await auth.signInWithRedirect(p);return}catch(e2){e=e2}
-      }
+      if(e&&(e.code==="auth/popup-blocked"||e.code==="auth/operation-not-supported-in-this-environment")){try{await auth.signInWithRedirect(p);return}catch(e2){e=e2}}
       err.textContent=friendly(e);go.disabled=false;
     }
   });
-  $("#lockbody").replaceChildren(h("div",{style:"display:flex;flex-direction:column;gap:12px"},
+  lockShow(h("div",{class:"stack"},
     h("h2",{style:"font-size:16px"},"Sign in"),
-    h("p",{class:"hint",style:"margin:0"},"Use your Gmail account ("+ALLOWED_EMAIL+"). You type your password on Google's own page — this app never sees it."),
+    h("p",{class:"hint",style:"margin:0"},"Step 1 of 2: sign in with your Gmail. Then you'll enter your AVN CRM PIN."),
     fileNote,err,go));
 }
-function signOut(msg){pendingMsg=msg||"";if(auth)auth.signOut()}
+function signOut(msg){pendingMsg=msg||"";unlocked=false;stopListeners();if(auth)auth.signOut()}
 
-/* ---------- signed in ---------- */
-function unlock(){
+/* ---------- PIN (step 2) ---------- */
+function renderPin(extra){
+  unlocked=false;stopListeners();
+  const who=h("p",{class:"hint",style:"margin:0"},"Signed in as "+myEmail);
+  const other=h("button",{class:"linkbtn",type:"button",onclick:()=>signOut()},"Not you? Sign out");
+  if(!pinDoc){
+    const p1=pinField("su-pin","new-password"),p2=pinField("su-pin2","new-password");
+    const rw=h("input",{class:"in",id:"su-rec",maxlength:"40",placeholder:"e.g. your first bike's name",autocomplete:"off"});
+    const err=h("p",{class:"err"});
+    const go=h("button",{class:"btn primary",type:"submit"},"Create PIN & open");
+    const form=h("form",{class:"stack"},
+      h("h2",{style:"font-size:16px"},"Create your PIN"),who,
+      h("label",{class:"f",for:"su-pin"},"Create a 4–6 digit PIN",p1),
+      h("label",{class:"f",for:"su-pin2"},"Enter the PIN again",p2),
+      h("label",{class:"f",for:"su-rec"},"Recovery word (used if you forget the PIN)",rw),
+      err,go,other);
+    form.addEventListener("submit",async e=>{e.preventDefault();err.textContent="";
+      if(!/^\d{4,6}$/.test(p1.value)){err.textContent="PIN must be 4 to 6 digits.";return}
+      if(p1.value!==p2.value){err.textContent="The two PINs don't match.";return}
+      if(rw.value.trim().length<3){err.textContent="Recovery word needs at least 3 letters.";return}
+      go.disabled=true;
+      const salt=rnd();
+      const d={email:myEmail,salt,pinHash:await sha(salt+":"+p1.value),recHash:await sha(salt+":rec:"+rw.value.trim().toLowerCase()),createdAt:Date.now()};
+      try{await fs.collection("pins").doc(myEmail).set(d);pinDoc=d;openApp()}catch(x){err.textContent="Couldn't save your PIN. Check your connection and try again.";go.disabled=false}
+    });
+    lockShow(form);p1.focus();return;
+  }
+  const pin=pinField("un-pin","current-password");
+  const err=h("p",{class:"err"},extra||"");
+  const form=h("form",{class:"stack"},
+    h("h2",{style:"font-size:16px"},"Welcome back"+(myName?", "+myName.split(" ")[0]:"")),who,
+    h("label",{class:"f",for:"un-pin"},"Enter your PIN",pin),err,
+    h("button",{class:"btn primary",type:"submit"},"Unlock"),
+    h("button",{class:"linkbtn",type:"button",onclick:renderRecover},"Forgot PIN?"),other);
+  form.addEventListener("submit",async e=>{e.preventDefault();
+    if(Date.now()<lockUntil){err.textContent="Too many wrong tries. Wait "+Math.ceil((lockUntil-Date.now())/1000)+" seconds.";return}
+    if((await sha(pinDoc.salt+":"+pin.value))===pinDoc.pinHash){fails=0;openApp()}
+    else{fails++;pin.value="";if(fails>=5){lockUntil=Date.now()+60000;fails=0;err.textContent="Too many wrong tries. Locked for 60 seconds."}else err.textContent="Wrong PIN. "+(5-fails)+" tries left."}
+  });
+  lockShow(form);pin.focus();
+}
+function renderRecover(){
+  const rw=h("input",{class:"in",id:"rc-word",placeholder:"Recovery word",autocomplete:"off"});
+  const p1=pinField("rc-pin","new-password");
+  const err=h("p",{class:"err"});
+  const form=h("form",{class:"stack"},
+    h("h2",{style:"font-size:16px"},"Reset your PIN"),
+    h("label",{class:"f",for:"rc-word"},"Recovery word you chose",rw),
+    h("label",{class:"f",for:"rc-pin"},"New 4–6 digit PIN",p1),err,
+    h("button",{class:"btn primary",type:"submit"},"Set new PIN"),
+    h("p",{class:"hint",style:"margin:0"},role==="staff"?"Forgot the recovery word too? Ask the owner to reset your PIN from the Team tab.":""),
+    h("button",{class:"linkbtn",type:"button",onclick:()=>renderPin()},"Back"));
+  form.addEventListener("submit",async e=>{e.preventDefault();
+    if(Date.now()<lockUntil){err.textContent="Too many wrong tries. Wait a minute.";return}
+    if((await sha(pinDoc.salt+":rec:"+rw.value.trim().toLowerCase()))!==pinDoc.recHash){fails++;if(fails>=5){lockUntil=Date.now()+60000;fails=0}err.textContent="Recovery word doesn't match.";return}
+    if(!/^\d{4,6}$/.test(p1.value)){err.textContent="PIN must be 4 to 6 digits.";return}
+    const nd=Object.assign({},pinDoc,{pinHash:await sha(pinDoc.salt+":"+p1.value)});
+    try{await fs.collection("pins").doc(myEmail).set(nd);pinDoc=nd;fails=0;openApp();toast("PIN changed")}catch(x){err.textContent="Couldn't save. Try again."}
+  });
+  lockShow(form);rw.focus();
+}
+
+/* ---------- app open ---------- */
+function openApp(){
   unlocked=true;lastAct=Date.now();
   $("#lock").hidden=true;$("#app").hidden=false;
-  const first=(currentUser.displayName||"").split(" ")[0];
-  $("#hello").textContent=(first?"Hi "+first+" · ":"")+"Home loans · LAP · BT · Top-up";
+  $("#hello").textContent="Hi "+(myName||"").split(" ")[0]+(isOwner()?" · Owner":" · Team");
+  $("#teamTab").hidden=!isOwner();
+  $("#exportBtn").hidden=!isOwner();
+  if(!isOwner()&&tab==="team")tab="dash";
   loadState="loading";render();
   const timer=setTimeout(()=>{if(loadState==="loading"){loadState="slow";render()}},10000);
-  if(unsub)unsub();
-  unsub=leadsCol.onSnapshot({includeMetadataChanges:true},snap=>{
+  unsub=leadsCol.onSnapshot(snap=>{
     leads.clear();snap.docs.forEach(d=>leads.set(d.id,d.data()));
     if(!snap.metadata.fromCache){clearTimeout(timer);loadState="ok"}else if(loadState!=="slow")loadState="ok";
     render();
-  },e=>{clearTimeout(timer);loadState=e&&e.code==="permission-denied"?"denied":"error";render()});
+  },e=>{clearTimeout(timer);
+    if(e&&e.code==="permission-denied"&&!isOwner()){signOut("Your access to AVN CRM was removed by the owner.");return}
+    loadState=e&&e.code==="permission-denied"?"denied":"error";render()});
+  if(isOwner()){
+    teamUnsub=fs.collection("team").onSnapshot(s=>{team.clear();s.docs.forEach(d=>team.set(d.id,d.data()));if(tab==="team")render()},()=>{});
+    if(!migrated){migrated=true;migrateOld()}
+  }
+}
+/* Moves leads saved by the earlier version (private to the owner) into the shared list. */
+async function migrateOld(){
+  try{
+    const old=await fs.collection("users").doc(me.uid).collection("leads").get();
+    if(old.empty)return;
+    const b=fs.batch();let c=0;
+    old.docs.forEach(d=>{if(c>=240)return;b.set(leadsCol.doc(d.id),Object.assign({createdBy:myEmail,createdByName:myName},d.data()),{merge:true});b.delete(d.ref);c++});
+    await b.commit();toast("Moved "+c+" earlier lead"+(c===1?"":"s")+" into your list");
+  }catch(e){}
 }
 
 /* ---------- rendering ---------- */
@@ -279,16 +379,17 @@ function render(){
   if(!unlocked)return;
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===tab)));
   const m=$("#main");const kids=[];
-  if(loadState==="loading")kids.push(h("p",{class:"hint"},"Loading your leads…"));
-  if(loadState==="slow")kids.push(h("div",{class:"banner"},"Your data is taking longer than usual to load. What you see may be out of date."));
-  if(loadState==="error")kids.push(h("div",{class:"banner"},"Lost connection to your saved data. Reload the page to reconnect."));
-  if(loadState==="denied")kids.push(h("div",{class:"banner"},"Firebase blocked access to your data. Check the Firestore security rules (see setup steps)."));
+  if(loadState==="loading")kids.push(h("p",{class:"hint"},"Loading leads…"));
+  if(loadState==="slow")kids.push(h("div",{class:"banner"},"Data is taking longer than usual to load. What you see may be out of date."));
+  if(loadState==="error")kids.push(h("div",{class:"banner"},"Lost connection to the saved data. Reload the page to reconnect."));
+  if(loadState==="denied")kids.push(h("div",{class:"banner"},"Firebase blocked access. Check that the new Firestore rules are published."));
   if(tab==="dash")kids.push(...viewDash());
   else if(tab==="leads")kids.push(...viewLeads());
   else if(tab==="payouts")kids.push(...viewPayouts());
+  else if(tab==="team"&&isOwner())kids.push(...viewTeam());
   else kids.push(...viewSettings());
   m.replaceChildren(...kids);
-  $("#addBtn").hidden=tab==="settings";
+  $("#addBtn").hidden=tab==="settings"||tab==="team";
 }
 function all(){return[...leads.entries()].map(([id,L])=>Object.assign({id},L)).sort((a,b)=>(b.updatedAt||b.createdAt||0)-(a.updatedAt||a.createdAt||0))}
 
@@ -313,21 +414,22 @@ function viewDash(){
 }
 function tile(k,v,s){return h("div",{class:"tile"},h("span",{class:"k"},k),h("span",{class:"v"},v),h("span",{class:"s"},s))}
 function leadRow(x,subOverride){
+  const by=x.createdByName&&x.createdBy!==myEmail?" · by "+x.createdByName.split(" ")[0]:"";
   return h("button",{class:"row",type:"button",onclick:()=>openEditor(x.id)},
-    h("div",{style:"min-width:0"},h("div",{class:"nm"},x.name||"Unnamed"),h("div",{class:"sub"},subOverride||[x.mobile,x.city].filter(Boolean).join(" · "))),
+    h("div",{style:"min-width:0"},h("div",{class:"nm"},x.name||"Unnamed"),h("div",{class:"sub"},(subOverride||[x.mobile,x.city].filter(Boolean).join(" · "))+by)),
     h("div",{class:"c2",style:"min-width:0"},h("div",{class:"sub",style:"color:var(--fg)"},x.loanType||"—"),h("div",{class:"sub"},x.bank||"Bank not set")),
     h("div",{class:"amt"},short(x.status==="disbursed"?x.disbursed:(x.sanctioned||x.amount))),
     h("div",{class:"st"},pill(x.status||"new",SL[x.status]||"New lead")));
 }
 function viewLeads(){
   const q=query.trim().toLowerCase();
-  const L=all().filter(x=>(filter==="all"||x.status===filter||(filter==="active"&&ACTIVE.includes(x.status)))&&(!q||[x.name,x.mobile,x.bank,x.city,x.loanType].join(" ").toLowerCase().includes(q)));
+  const L=all().filter(x=>(filter==="all"||x.status===filter||(filter==="active"&&ACTIVE.includes(x.status))||(filter==="mine"&&x.createdBy===myEmail))&&(!q||[x.name,x.mobile,x.bank,x.city,x.loanType,x.createdByName].join(" ").toLowerCase().includes(q)));
   const search=h("input",{class:"in",id:"lead-search",type:"search",placeholder:"Search name, mobile, bank, city",value:query});
   search.addEventListener("input",e=>{query=e.target.value;const pos=e.target.selectionStart;render();const s=$("#lead-search");if(s){s.focus();try{s.setSelectionRange(pos,pos)}catch(_){}}});
-  const chips=h("div",{class:"chips"},[["all","All"],["active","Active"],...STATUSES].map(([k,l])=>h("button",{class:"chip",type:"button","aria-pressed":String(filter===k),onclick:()=>{filter=k;render()}},l+" ("+countFor(k)+")")));
+  const chips=h("div",{class:"chips"},[["all","All"],["mine","Added by me"],["active","Active"],...STATUSES].map(([k,l])=>h("button",{class:"chip",type:"button","aria-pressed":String(filter===k),onclick:()=>{filter=k;render()}},l+" ("+countFor(k)+")")));
   return[h("div",{class:"toolbar"},search),chips,L.length?h("div",{class:"list"},L.map(x=>leadRow(x))):h("p",{class:"empty"},leads.size?"No leads match this search.":"No leads yet. Tap “+ New lead” to add your first customer.")];
 }
-function countFor(k){const L=[...leads.values()];return k==="all"?L.length:k==="active"?L.filter(x=>ACTIVE.includes(x.status)).length:L.filter(x=>x.status===k).length}
+function countFor(k){const L=[...leads.values()];return k==="all"?L.length:k==="mine"?L.filter(x=>x.createdBy===myEmail).length:k==="active"?L.filter(x=>ACTIVE.includes(x.status)).length:L.filter(x=>x.status===k).length}
 function viewPayouts(){
   const D=all().filter(x=>x.status==="disbursed").filter(x=>payFilter==="all"||(x.payoutStatus||"na")===payFilter||(payFilter==="open"&&x.payoutStatus!=="received"));
   const chips=h("div",{class:"chips"},[["all","All disbursed"],["open","Not fully received"],...PAYOUT].map(([k,l])=>h("button",{class:"chip",type:"button","aria-pressed":String(payFilter===k),onclick:()=>{payFilter=k;render()}},l)));
@@ -345,14 +447,66 @@ function viewPayouts(){
     D.length?h("tfoot",null,h("tr",null,h("td",{colspan:"3"},"Total ("+D.length+")"),[tot.d,null,tot.g,tot.t,tot.net,tot.rec].map(v=>h("td",{class:"r"},v==null?"":money(v))),h("td",null,"Due "+money(tot.p)),h("td",{class:"r"},money(tot.ref)))):null));
   return[h("div",{class:"tiles"},tile("Gross payout",short(tot.g),"On "+D.length+" disbursed file"+(D.length===1?"":"s")),tile("TDS deducted",short(tot.t),"Claim in your ITR"),tile("Received",short(tot.rec),"Credited by banks"),tile("Still due",short(tot.p),"Follow up with banks")),chips,D.length?table:h("p",{class:"empty"},"Disbursed loans show up here. Mark a lead as “Disbursed” and add the payout % to track the bank payout.")];
 }
+
+/* ---------- team (owner only) ---------- */
+function viewTeam(){
+  const nm=h("input",{class:"in",id:"tm-name",maxlength:"40",placeholder:"e.g. Ramesh",autocomplete:"off"});
+  const em=h("input",{class:"in",id:"tm-email",type:"email",inputmode:"email",maxlength:"80",placeholder:"name@gmail.com",autocomplete:"off"});
+  const err=h("p",{class:"err"});
+  const add=h("button",{class:"btn primary",type:"submit"},"Add member");
+  const form=h("form",{class:"panel",style:"max-width:520px"},h("h2",null,"Add a team member"),
+    h("p",{class:"hint",style:"margin:0"},"They sign in with this Gmail, then create their own PIN. They can see all leads, add new leads and edit them. Only you can delete leads, export, and manage the team."),
+    h("label",{class:"f",for:"tm-name"},"Name",nm),h("label",{class:"f",for:"tm-email"},"Their Gmail ID",em),err,add);
+  form.addEventListener("submit",async e=>{e.preventDefault();err.textContent="";
+    const name=nm.value.trim(),mail=em.value.trim().toLowerCase();
+    if(!name){err.textContent="Enter their name.";return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){err.textContent="Enter a valid Gmail ID.";return}
+    if(mail===OWNER_EMAIL.toLowerCase()){err.textContent="That's your own Gmail — you're already the owner.";return}
+    if(team.has(mail)){err.textContent="This Gmail is already in your team.";return}
+    add.disabled=true;
+    try{await fs.collection("team").doc(mail).set({name,email:mail,role:"staff",addedAt:Date.now()});nm.value="";em.value="";toast(name+" added")}
+    catch(x){err.textContent="Couldn't add. Check the Firestore rules and your connection."}
+    add.disabled=false;
+  });
+  const members=[...team.values()].sort((a,b)=>(a.name||"").localeCompare(b.name||""));
+  const list=members.length?h("div",{class:"list"},members.map(memberRow)):h("p",{class:"empty"},"No team members yet.");
+  return[form,h("section",{class:"panel"},h("h2",null,"Team ("+(members.length+1)+")"),
+    h("div",{class:"list"},h("div",{class:"member"},h("div",{class:"who"},h("b",null,myName+" (you)"),h("span",null,myEmail)),pill("owner","Owner"))),
+    list,
+    h("p",{class:"hint",style:"margin:0"},"Send them your app link. They tap “Sign in with Google” with the Gmail you added here."))];
+}
+function memberRow(m){
+  const added=[...leads.values()].filter(x=>x.createdBy===m.email).length;
+  const row=h("div",{class:"member"});
+  const base=()=>[h("div",{class:"who"},h("b",null,m.name||m.email),h("span",null,m.email+" · added "+fmtTs(m.addedAt)+" · "+added+" lead"+(added===1?"":"s"))),
+    h("div",{class:"acts"},
+      h("button",{class:"btn sm",type:"button",onclick:()=>ask("Reset "+(m.name||"their")+"'s PIN? They'll create a new one at next login.","Reset PIN",async()=>{await fs.collection("pins").doc(m.email).delete();toast("PIN reset for "+(m.name||m.email))})},"Reset PIN"),
+      h("button",{class:"btn sm danger",type:"button",onclick:()=>ask("Remove "+(m.name||m.email)+"? They'll lose access right away. Leads they added stay.","Remove",async()=>{await fs.collection("team").doc(m.email).delete();toast((m.name||m.email)+" removed")})},"Remove"))];
+  function ask(text,label,fn){row.replaceChildren(h("div",{class:"confirm"},h("span",{style:"flex:1"},text),
+    h("button",{class:"btn sm",type:"button",onclick:()=>row.replaceChildren(...base())},"Cancel"),
+    h("button",{class:"btn sm danger",type:"button",onclick:async()=>{try{await fn()}catch(x){toast("Couldn't do that. Try again.")}row.replaceChildren(...base())}},label)))}
+  row.replaceChildren(...base());
+  return row;
+}
+
+/* ---------- account ---------- */
 function viewSettings(){
+  const cur=pinField("cp-cur","current-password","Current PIN"),nw=pinField("cp-new","new-password","New PIN");
+  const err=h("p",{class:"err"});
+  const f=h("form",{class:"panel",style:"max-width:420px"},h("h2",null,"Change PIN"),h("label",{class:"f",for:"cp-cur"},"Current PIN",cur),h("label",{class:"f",for:"cp-new"},"New 4–6 digit PIN",nw),err,h("button",{class:"btn primary",type:"submit"},"Save new PIN"));
+  f.addEventListener("submit",async e=>{e.preventDefault();err.textContent="";
+    if((await sha(pinDoc.salt+":"+cur.value))!==pinDoc.pinHash){err.textContent="Current PIN is wrong.";return}
+    if(!/^\d{4,6}$/.test(nw.value)){err.textContent="PIN must be 4 to 6 digits.";return}
+    const nd=Object.assign({},pinDoc,{pinHash:await sha(pinDoc.salt+":"+nw.value)});
+    try{await fs.collection("pins").doc(myEmail).set(nd);pinDoc=nd;cur.value="";nw.value="";toast("PIN changed")}catch(x){err.textContent="Couldn't save. Try again."}
+  });
   const acct=h("section",{class:"panel",style:"max-width:420px"},h("h2",null,"Signed in"),
-    h("p",{style:"margin:0"},(currentUser&&currentUser.displayName)||""),
-    h("p",{class:"hint",style:"margin:0"},(currentUser&&currentUser.email)||""),
+    h("div",null,h("b",null,myName)," ",pill(isOwner()?"owner":"na",isOwner()?"Owner":"Team member")),
+    h("p",{class:"hint",style:"margin:0"},myEmail),
     h("button",{class:"btn",type:"button",onclick:()=>signOut()},"Sign out"));
-  const info=h("section",{class:"panel",style:"max-width:420px"},h("h2",null,"How your data is protected"),
-    h("p",{class:"hint",style:"margin:0"},"Only "+ALLOWED_EMAIL+" can sign in. Your leads are saved in your Firebase database under your own account, and every change is saved instantly. The app signs out by itself after 15 minutes without use. To change your password, use your Google account settings — not this app."));
-  return[acct,info];
+  const info=h("section",{class:"panel",style:"max-width:420px"},h("h2",null,"How the app is protected"),
+    h("p",{class:"hint",style:"margin:0"},"Two locks: Google sign-in (only Gmail IDs the owner has added) and your own PIN. The app locks itself after 15 minutes without use. Firebase security rules block everyone else from the data."));
+  return[f,acct,info];
 }
 
 /* ---------- editor ---------- */
@@ -368,6 +522,9 @@ function openEditor(id){
   const dl=h("datalist",{id:"banklist"},banks.map(b=>h("option",{value:b})));
   const calcBox=h("div",{class:"calc"});
   const refPaid=h("input",{type:"checkbox",id:"ed-refPaid",name:"refPaid",checked:!!L.refPaid});
+  const meta=id?h("p",{class:"meta",style:"margin:0"},
+    "Added by "+(L.createdByName||"owner")+(L.createdAt?" on "+fmtTs(L.createdAt):"")+
+    (L.updatedByName?" · Last edited by "+L.updatedByName+(L.updatedAt?" on "+fmtTs(L.updatedAt):""):"")):null;
   const form=h("form",{id:"edform",style:"display:contents"},
     h("fieldset",null,h("legend",null,"Customer"),
       inp("name","Customer name *",{full:true,max:"80",ph:"Full name"}),
@@ -385,7 +542,7 @@ function openEditor(id){
       inp("disbursed","Disbursed amount (₹)",{t:"number",im:"numeric",min:"0",step:"1000"}),
       inp("disbDate","Disbursement date",{t:"date"}),
       inp("notes","Notes (documents pending, CIBIL, property, etc.)",{type:"textarea",full:true}),
-      L.history&&L.history.length?h("div",{class:"hist"},h("b",{style:"color:var(--fg)"},"Status history"),L.history.slice(-6).reverse().map(x=>h("span",null,fmtDate(x.d)+" — "+(SL[x.s]||x.s)))):null),
+      L.history&&L.history.length?h("div",{class:"hist"},h("b",{style:"color:var(--fg)"},"Status history"),L.history.slice(-6).reverse().map(x=>h("span",null,fmtDate(x.d)+" — "+(SL[x.s]||x.s)+(x.by?" · "+x.by:"")))):null),
     h("fieldset",null,h("legend",null,"Bank payout"),
       inp("payoutPct","Payout % (bank's rate)",{t:"number",im:"decimal",min:"0",step:"0.01",ph:"e.g. 0.55"}),
       inp("tdsPct","TDS %",{t:"number",im:"decimal",min:"0",step:"0.1"}),
@@ -403,10 +560,10 @@ function openEditor(id){
   form.addEventListener("input",updCalc);updCalc();
   const err=h("p",{class:"err",style:"margin:0"});
   const save=h("button",{class:"btn primary",type:"button",onclick:doSave},id?"Save changes":"Save lead");
-  const foot=h("div",{class:"sheet-f"},id?h("button",{class:"btn danger",type:"button",onclick:askDelete},"Delete"):null,h("span",{class:"sp"}),h("button",{class:"btn",type:"button",onclick:close},"Cancel"),save);
+  const foot=h("div",{class:"sheet-f"},id&&isOwner()?h("button",{class:"btn danger",type:"button",onclick:askDelete},"Delete"):null,h("span",{class:"sp"}),h("button",{class:"btn",type:"button",onclick:close},"Cancel"),save);
   const sheet=h("div",{class:"sheet",role:"dialog","aria-modal":"true","aria-label":id?"Edit lead":"New lead"},
     h("div",{class:"sheet-h"},h("h2",null,id?(L.name||"Edit lead"):"New lead"),h("button",{class:"btn ghost",type:"button",onclick:close,"aria-label":"Close"},"✕")),
-    h("div",{class:"sheet-b"},form,err),foot);
+    h("div",{class:"sheet-b"},meta,form,err),foot);
   w.replaceChildren(sheet);w.hidden=false;
   w.onclick=e=>{if(e.target===w)close()};
   setTimeout(()=>{const f=$("#ed-name");if(f&&!id)f.focus()},50);
@@ -417,14 +574,16 @@ function openEditor(id){
     if(fd.status==="disbursed"&&!fd.disbDate)fd.disbDate=today();
     if(fd.status==="disbursed"&&(!fd.payoutStatus||fd.payoutStatus==="na"))fd.payoutStatus="pending";
     const hist=(L.history||[]).slice(-30);
-    if(!id||L.status!==fd.status)hist.push({s:fd.status,d:today()});
-    const doc=Object.assign({},fd,{history:hist,createdAt:L.createdAt||Date.now(),updatedAt:Date.now()});
+    if(!id||L.status!==fd.status)hist.push({s:fd.status,d:today(),by:myName});
+    const doc=Object.assign({},fd,{history:hist,
+      createdAt:L.createdAt||Date.now(),createdBy:L.createdBy||myEmail,createdByName:L.createdByName||myName,
+      updatedAt:Date.now(),updatedBy:myEmail,updatedByName:myName});
     save.disabled=true;
     try{
       const ref=id?leadsCol.doc(id):leadsCol.doc();
       await ref.set(doc);
       close();toast(id?"Saved":"Lead added");
-    }catch(x){save.disabled=false;err.textContent=x&&x.code==="permission-denied"?"Firebase refused the save. Check your Firestore rules.":"Couldn't save. Check your connection and try again."}
+    }catch(x){save.disabled=false;err.textContent=x&&x.code==="permission-denied"?"You don't have permission to save. Ask the owner.":"Couldn't save. Check your connection and try again."}
   }
   function askDelete(){
     foot.replaceChildren(h("div",{class:"confirm"},h("span",{style:"flex:1"},"Delete "+(L.name||"this lead")+"? This can't be undone."),
@@ -434,9 +593,10 @@ function openEditor(id){
 }
 function readForm(form){const o={};FIELDS.forEach(k=>{const el=form.querySelector("[name='"+k+"']");if(!el)return;if(k==="refPaid")o[k]=el.checked;else{const v=el.value.trim();o[k]=el.type==="number"?(v===""?"":n(v)):v}});return o}
 
-/* ---------- export ---------- */
+/* ---------- export (owner only) ---------- */
 function exportCsv(){
-  const cols=[["name","Customer"],["mobile","Mobile"],["email","Email"],["city","City"],["source","Source"],["loanType","Loan type"],["bank","Bank"],["status","Status"],["amount","Loan required"],["sanctioned","Sanctioned"],["disbursed","Disbursed"],["disbDate","Disbursed on"],["followUp","Follow-up"],["payoutPct","Payout %"],["gross","Gross payout"],["tds","TDS"],["net","Net payout"],["payoutStatus","Payout status"],["payoutReceived","Received"],["payoutDate","Received on"],["payoutRef","UTR"],["refName","Referred by"],["refAmount","Referral commission"],["refPaid","Commission paid"],["notes","Notes"]];
+  if(!isOwner())return;
+  const cols=[["name","Customer"],["mobile","Mobile"],["email","Email"],["city","City"],["source","Source"],["loanType","Loan type"],["bank","Bank"],["status","Status"],["amount","Loan required"],["sanctioned","Sanctioned"],["disbursed","Disbursed"],["disbDate","Disbursed on"],["followUp","Follow-up"],["payoutPct","Payout %"],["gross","Gross payout"],["tds","TDS"],["net","Net payout"],["payoutStatus","Payout status"],["payoutReceived","Received"],["payoutDate","Received on"],["payoutRef","UTR"],["refName","Referred by"],["refAmount","Referral commission"],["refPaid","Commission paid"],["createdByName","Added by"],["notes","Notes"]];
   const esc=v=>{v=v==null?"":String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
   const lines=[cols.map(c=>c[1]).join(",")].concat(all().map(x=>{const c=calc(x);const r=Object.assign({},x,{gross:Math.round(c.gross),tds:Math.round(c.tds),net:Math.round(c.net),status:SL[x.status]||x.status,payoutStatus:PL[x.payoutStatus]||"",refPaid:x.refPaid?"Yes":"No"});return cols.map(([k])=>esc(r[k])).join(",")}));
   const blob=new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
@@ -448,10 +608,10 @@ function exportCsv(){
 /* ---------- events ---------- */
 document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{tab=b.dataset.tab;render()}));
 $("#addBtn").addEventListener("click",()=>openEditor(null));
-$("#lockBtn").addEventListener("click",()=>signOut());
+$("#lockBtn").addEventListener("click",()=>renderPin());
 $("#exportBtn").addEventListener("click",exportCsv);
 ["click","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{lastAct=Date.now()},{passive:true}));
-setInterval(()=>{if(unlocked&&Date.now()-lastAct>AUTOLOCK_MS)signOut("Signed out after 15 minutes without use.")},30000);
+setInterval(()=>{if(unlocked&&Date.now()-lastAct>AUTOLOCK_MS)renderPin("Locked after 15 minutes without use.")},30000);
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#sheetwrap").hidden){$("#sheetwrap").hidden=true;$("#sheetwrap").replaceChildren()}});
 
 boot();
